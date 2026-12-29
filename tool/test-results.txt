@@ -1,0 +1,56 @@
+test_adr_mismatch_holds (test_report_gate.GateTests.test_adr_mismatch_holds) ... ok
+test_command_line_exit_codes_and_json (test_report_gate.GateTests.test_command_line_exit_codes_and_json) ... ok
+test_complete_set_is_ready (test_report_gate.GateTests.test_complete_set_is_ready) ... ok
+test_empty_required_report_holds (test_report_gate.GateTests.test_empty_required_report_holds) ... ok
+test_missing_report_holds_and_skips_tieout (test_report_gate.GateTests.test_missing_report_holds_and_skips_tieout) ... ok
+test_optional_report_missing_is_only_a_warning (test_report_gate.GateTests.test_optional_report_missing_is_only_a_warning) ... ok
+test_segment_mismatch_holds (test_report_gate.GateTests.test_segment_mismatch_holds) ... ok
+test_wrong_date_holds (test_report_gate.GateTests.test_wrong_date_holds) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.132s
+
+OK
+=== samples/complete
+Daily hotel report gate (sample tool)
+Property: Sample Seaside Hotel (SAMPLE DATA)
+Business date: 2026-12-28
+Required reports found: 3 of 3
+Tie-out checks run: 5
+
+Findings: none
+
+Verdict: READY FOR REVIEW
+Next step: a person reviews the reports before anything is shared.
+exit code: 0
+
+=== samples/missing_report
+Daily hotel report gate (sample tool)
+Property: Sample Seaside Hotel (SAMPLE DATA)
+Business date: 2026-12-28
+Required reports found: 2 of 3
+Tie-out checks run: 0
+
+Findings:
+  [missing] pickup: report not found (pickup_2026-12-28.csv)
+
+Verdict: HOLD
+Stopped at the completeness gate. Nothing is checked or drafted on partial data.
+Next step: a person decides whether to get the missing or corrected report, or to approve going ahead without it.
+exit code: 1
+
+=== samples/tieout_mismatch
+Daily hotel report gate (sample tool)
+Property: Sample Seaside Hotel (SAMPLE DATA)
+Business date: 2026-12-28
+Required reports found: 3 of 3
+Tie-out checks run: 5
+
+Findings:
+  [tieout] segment_mix: segments add up to 88.00 rooms sold, manager flash shows 90.00
+  [tieout] segment_mix: segments add up to 10,560.00 room revenue, manager flash shows 10,800.00
+
+Verdict: HOLD
+Next step: a person decides whether to get the missing or corrected report, or to approve going ahead without it.
+exit code: 1
+

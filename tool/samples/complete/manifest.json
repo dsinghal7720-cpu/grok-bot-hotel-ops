@@ -1,0 +1,54 @@
+{
+  "note": "SAMPLE DATA - made up for demonstration. Not a real hotel.",
+  "property_label": "Sample Seaside Hotel (SAMPLE DATA)",
+  "business_date": "2026-12-28",
+  "tolerance": 0.05,
+  "reports": [
+    {
+      "id": "manager_flash",
+      "file": "manager_flash_{date}.csv",
+      "required": true,
+      "columns": [
+        "business_date",
+        "rooms_available",
+        "rooms_sold",
+        "room_revenue",
+        "occupancy_pct",
+        "adr",
+        "revpar"
+      ]
+    },
+    {
+      "id": "segment_mix",
+      "file": "segment_mix_{date}.csv",
+      "required": true,
+      "columns": [
+        "business_date",
+        "segment",
+        "rooms_sold",
+        "room_revenue"
+      ]
+    },
+    {
+      "id": "pickup",
+      "file": "pickup_{date}.csv",
+      "required": true,
+      "columns": [
+        "business_date",
+        "stay_date",
+        "rooms_on_books",
+        "pickup_since_yesterday"
+      ]
+    },
+    {
+      "id": "competitor_rates",
+      "file": "competitor_rates_{date}.csv",
+      "required": false,
+      "columns": [
+        "business_date",
+        "competitor",
+        "rate"
+      ]
+    }
+  ]
+}
